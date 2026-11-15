@@ -2,7 +2,7 @@
 
 ## C# and API design
 
-- Shared build settings enable nullable annotations, implicit usings, preview language features, the released .NET 10 analyzer baseline, code-style enforcement, and warnings-as-errors (`Directory.Build.props`).
+- Shared build settings enable nullable annotations, implicit usings, preview language features, the released .NET 11 analyzer baseline, code-style enforcement, and warnings-as-errors (`Directory.Build.props`).
 - Production types use the `Ipfs` namespace; API contracts use `Ipfs.CoreApi` (`src/Cid.cs`, `src/CoreApi/ICoreApi.cs`).
 - Core public types generally expose explicit encode/decode or read/write operations and value equality where appropriate (`src/Cid.cs`, `src/MultiHash.cs`, `src/MultiAddress.cs`).
 - API operations are asynchronous and commonly accept an optional `CancellationToken` (`src/CoreApi/IBlockApi.cs`).

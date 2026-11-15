@@ -20,15 +20,15 @@ System.Text.Json converter setup is now available through public `JsonCompat.Con
 
 ### Framework-specific dependencies can drift
 
-The project targets five frameworks and selects SimpleBase versions by target framework (`src/IpfsCore.csproj`). The .NET 10 unit suite covers canonical casing, invalid Base32 characters, and round trips; keep those contracts tested when changing dependency versions (`test/Base32Test.cs`, `test/MultBaseTest.cs`, `test/MultiHashTest.cs`).
+The project targets six frameworks and selects SimpleBase, Microsoft.Bcl.AsyncInterfaces, and System.Text.Json versions by target framework (`src/IpfsCore.csproj`). The .NET 11 unit suite covers canonical casing, invalid Base32 characters, and round trips; keep those contracts tested when changing dependency versions (`test/Base32Test.cs`, `test/MultBaseTest.cs`, `test/MultiHashTest.cs`).
 
 ### Documentation and CI have drifted from source
 
-The Core API article lists the removed Object API and does not list current `IMfsApi`; the DocFX metadata uses `netcoreapp3.0` while current projects target .NET Standard/.NET 8/.NET 9/.NET 10 (`doc/articles/core-api.md`, `doc/docfx.json`, `src/IpfsCore.csproj`, `src/CoreApi/ICoreApi.cs`). CI does not build the docs (`.github/workflows/build.yml`, `.github/workflows/publish.yml`). Generate API pages from the current target framework and add a documentation build/link check to CI.
+The Core API article lists the removed Object API and does not list current `IMfsApi`; the DocFX metadata uses `netcoreapp3.0` while current projects target .NET Standard/.NET 8/.NET 9/.NET 10/.NET 11 (`doc/articles/core-api.md`, `doc/docfx.json`, `src/IpfsCore.csproj`, `src/CoreApi/ICoreApi.cs`). CI does not build the docs (`.github/workflows/build.yml`, `.github/workflows/publish.yml`). Generate API pages from the current target framework and add a documentation build/link check to CI.
 
 ## Validation evidence
 
-With .NET SDK 10.0.403 and the released .NET 10 analyzer baseline, the Release build succeeded for every target, all 214 tests passed on `net10.0`, and Release package generation succeeded. Earlier review-time failures around Base32 casing, `DagCid` conversion, invalid multibase strings, and onion-address casing are corrected and covered by the suite (`src/IpfsCore.csproj`, `test/IpfsCoreTests.csproj`, `test/Base32Test.cs`, `test/DagCidTest.cs`, `test/MultBaseTest.cs`, `test/MultiAddressTest.cs`, `test/MultiHashTest.cs`).
+The .NET 10 upgrade validation is recorded in `NET10-UPGRADE-PLAN.md`. The .NET 11 Release build succeeded across all six targets, all 214 tests passed on `net11.0`, NuGet and symbol packages were generated, and the package vulnerability audit found no vulnerable packages (`src/IpfsCore.csproj`, `test/IpfsCoreTests.csproj`).
 
 ## Lower-priority scope clarity
 

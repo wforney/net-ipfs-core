@@ -14,7 +14,7 @@
 - 🔐 **MultiHash** - Cryptographic hash agility with 15+ algorithms (SHA-256, BLAKE2, SHA-3, etc.)  
 - 🌍 **MultiAddress** - Protocol-aware network addressing for peer discovery
 - 📊 **Merkle DAG** - Immutable, verifiable data structures for content integrity
-- 🎯 **Multi-targeting** - .NET Standard 2.0+, .NET 8.0+, .NET 9.0, and .NET 10.0 support
+- 🎯 **Multi-targeting** - .NET Standard 2.0+, .NET 8.0+, .NET 9.0, .NET 10.0, and .NET 11.0 support
 - ⚡ **High Performance** - Zero-allocation paths and efficient serialization
 
 ## 🚀 Quick Start
